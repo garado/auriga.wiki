@@ -1,6 +1,6 @@
-## Guides
+# Backups
 
-### Restoring backups
+## Restoring backups
 
 Backups run nightly via `services.restic.backups` (`modules/backup.nix`) to two backup repositories:
 - `daily-cloud`: Backblaze B2
@@ -8,7 +8,7 @@ Backups run nightly via `services.restic.backups` (`modules/backup.nix`) to two 
 
 NixOS auto-generates a wrapper script per backup job with credentials already wired in: `restic-daily-cloud` and `restic-daily-blackreach`, available as root on `gethsemane`.
 
-#### List snapshots
+### List snapshots
 
 ```sh
 sudo restic-daily-cloud snapshots
@@ -41,7 +41,7 @@ sudo restic-daily-cloud dump latest /path/inside/repo > recovered-file
 sudo restic-daily-cloud restore latest --target /path/to/restore-here
 ```
 
-### Decrypting files with git-crypt
+## Decrypting files with git-crypt
 
 1. Install git-crypt on target machine: `nix shell nixpkgs#git-crypt`
 2. Copy key to target machine.
